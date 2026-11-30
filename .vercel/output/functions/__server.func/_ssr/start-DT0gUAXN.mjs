@@ -1,4 +1,4 @@
-import { c as createMiddleware } from "./server-oqwF8KRO.mjs";
+import { c as createMiddleware } from "./server-1ZGfybTY.mjs";
 import { r as renderErrorPage } from "./index.mjs";
 import "../_libs/seroval.mjs";
 import "../_libs/react.mjs";

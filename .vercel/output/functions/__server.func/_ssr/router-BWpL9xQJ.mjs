@@ -2462,6 +2462,116 @@ const ALL_BLOG_ARTICLES = [
         ] })
       ] })
     ] })
+  },
+  // పాఠశాలల్లో బుల్లీయింగ్ (Bullying) & సైబర్ వేధింపుల నుండి పిల్లలను రక్షించడం: తల్లిదండ్రుల సమగ్ర గైడ్
+  {
+    id: "protecting-children-from-school-bullying-and-cyberbullying",
+    slug: "protecting-children-from-school-bullying-and-cyberbullying",
+    title: "పాఠశాలల్లో బుల్లీయింగ్ (Bullying) & సైబర్ వేధింపుల నుండి పిల్లలను రక్షించడం: తల్లిదండ్రుల సమగ్ర గైడ్",
+    titleEn: "Protecting Children from School Bullying and Cyberbullying: Parents Guide to Mental Health and Safety",
+    subtitle: "పాఠశాలలో లేదా ఇంటర్నెట్‌లో పిల్లలు ఎదుర్కొనే వేధింపుల సంకేతాలను గుర్తించడం, పిల్లలకు మానసిక ధైర్యం కల్పించడం మరియు చట్టపరమైన రక్షణ మార్గాలు.",
+    category: "బాలల రక్షణ & పేరెంటింగ్ (Child Protection)",
+    status: "published",
+    readTime: "9 నిమిషాలు",
+    date: "నవంబర్ 2026",
+    updatedDate: "2026-11-30",
+    author: {
+      name: "జీవన బంధం ఎడిటోరియల్ & కౌన్సెలింగ్ బోర్డు",
+      role: "సీనియర్ ఫ్యామిలీ కౌన్సెలర్"
+    },
+    primaryKeyword: "పిల్లలపై బుల్లీయింగ్ రక్షణ",
+    secondaryKeywords: ["school bullying prevention telugu", "cyberbullying parents guide telugu", "పిల్లల మానసిక ఆరోగ్యం", "childline 1098 telugu", "ragging and bullying helpline"],
+    searchIntent: "Compassionate Counseling & Practical Guidance",
+    tags: ["కుటుంబం", "కౌన్సెలింగ్", "Child Protection", "మానసిక ఆరోగ్యం", "జీవన బంధం"],
+    excerpt: "పాఠశాలలో లేదా ఆన్‌లైన్‌లో మీ పిల్లలు బుల్లీయింగ్‌కు గురవుతున్నారా? ప్రవర్తనలో మార్పులను గుర్తించడం, ఆత్మస్థైర్యం నింపడం మరియు స్కూల్ యాజమాన్యంతో మాట్లాడే సరైన పద్ధతులను తెలుసుకోండి.",
+    metaDescription: "పాఠశాలల్లో బుల్లీయింగ్ మరియు సైబర్ వేధింపుల నుండి పిల్లలను రక్షించే విధానం. పిల్లల ప్రవర్తనా మార్పులు, చైల్డ్‌లైన్ 1098 సాయం మరియు మానసిక కౌన్సెలింగ్ చిట్కాలు.",
+    canonicalUrl: "https://www.jeevanabandham.online/blog/protecting-children-from-school-bullying-and-cyberbullying",
+    targetToolLink: "/child-protection",
+    targetToolName: "పిల్లల రక్షణ సాధనాలు & గైడ్",
+    tableOfContents: [{ "id": "understanding-bullying-types", "title": "1. బుల్లీయింగ్ అంటే ఏమిటి? దాని రకాలు (శారీరక, మానసిక, మరియు సైబర్ బుల్లీయింగ్)" }, { "id": "identifying-warning-signs", "title": "2. పిల్లలు బుల్లీయింగ్‌కు గురవుతున్నారని తెలిపే ముఖ్యమైన హెచ్చరిక సంకేతాలు (Warning Signs)" }, { "id": "open-communication-and-trust", "title": "3. పిల్లలతో సున్నితంగా మాట్లాడే విధానం: భయం తొలగించి భరోసా కల్పించడం (Compassionate Communication)" }, { "id": "collaborating-with-school", "title": "4. పాఠశాల యాజమాన్యం మరియు ఉపాధ్యాయులతో సమన్వయం చేసుకునే మార్గాలు (Action with School Authorities)" }, { "id": "building-resilience-and-helpline", "title": "5. పిల్లల్లో ఆత్మవిశ్వాసాన్ని పెంపొందించడం & జాతీయ హెల్ప్‌లైన్ల సహకారం (Helplines & Long-term Support)" }],
+    faqs: [{ "question": "పాఠశాలలో నా బిడ్డ బుల్లీయింగ్‌కు గురవుతుంటే ఇతర పిల్లల తల్లిదండ్రులతో నేరుగా మాట్లాడవచ్చా?", "answer": "నేరుగా ఇతర తల్లిదండ్రులతో వాగ్వాదానికి దిగడం కంటే, పాఠశాల ప్రిన్సిపాల్ లేదా కౌన్సెలర్ సమక్షంలో చర్చించడం శ్రేయస్కరం. ఇది పరిస్థితి మరింత విషమించకుండా నిరోధిస్తుంది." }, { "question": "సైబర్ బుల్లీయింగ్ జరిగితే చట్టపరంగా ఎలాంటి చర్యలు తీసుకోవచ్చు?", "answer": "సైబర్ వేధింపులకు సంబంధించిన స్క్రీన్‌షాట్లు, మెసేజ్‌లను భద్రపరిచి నేషనల్ సైబర్ క్రైమ్ పోర్టల్ (cybercrime.gov.in) లేదా సమీప సైబర్ క్రైమ్ పోలీస్ స్టేషన్‌లో ఐటీ యాక్ట్ ప్రకారం ఫిర్యాదు చేయవచ్చు." }, { "question": "బుల్లీయింగ్ వల్ల నా బిడ్డలో ఆత్మవిశ్వాసం పూర్తిగా తగ్గింది, దీన్ని ఎలా సరిదిద్దాలి?", "answer": "వారి ఇష్టమైన హాబీలు, ఆటలు, ఆర్ట్స్ లేదా స్పోర్ట్స్‌లో ప్రోత్సహించండి. నిపుణులైన చైల్డ్ కౌన్సెలర్ల సాయంతో మైండ్‌ఫుల్‌నెస్ మరియు కౌన్సెలింగ్ సెషన్లు ఇప్పించడం వల్ల త్వరగా కోలుకుంటారు." }],
+    relatedSlugs: ["pre-marriage-10-things-to-know", "7-ways-to-reduce-husband-wife-conflicts"],
+    content: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-6 text-slate-800 dark:text-slate-200 leading-relaxed", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "p-6 rounded-3xl bg-amber-500/10 border border-amber-500/30 text-amber-950 dark:text-amber-100 space-y-2", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2 font-bold text-lg text-amber-800 dark:text-amber-300", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Heart, { className: "h-5 w-5 text-amber-600 fill-current" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: "జీవన బంధం మార్గదర్శక సందేశం" })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm leading-relaxed", children: "ప్రతి బంధంలోనూ సమస్యలు సహజం. వాటిని విమర్శలతో కాకుండా, ప్రేమతో, శాస్త్రీయ కౌన్సెలింగ్ విధానాలతో పరిష్కరించుకోవచ్చు. మీరు లేదా మీ ప్రియమైనవారు బాధపడుతుంటే వెంటనే సహాయం పొందండి." })
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("h2", { id: "understanding-bullying-types", className: "text-2xl font-bold text-slate-900 dark:text-white pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center gap-2", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx(Shield, { className: "h-6 w-6 text-brand-primary" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: "1. బుల్లీయింగ్ అంటే ఏమిటి? దాని రకాలు (శారీరక, మానసిక, మరియు సైబర్ బుల్లీయింగ్)" })
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { children: "బుల్లీయింగ్ అనేది ఒక వ్యక్తి లేదా సమూహం ఉద్దేశపూర్వకంగా మరొకరిని శారీరకంగా, మానసికంగా లేదా మాటలతో వేధించడం, భయపెట్టడం లేదా కించపరచడం. పాఠశాలల్లో పిల్లలు ప్రధానంగా మూడు రకాల బుల్లీయింగ్‌ను ఎదుర్కొంటారు: 1. శారీరక బుల్లీయింగ్ (కొట్టడం, నెట్టివేయడం, వస్తువులు లాక్కోవడం), 2. మానసిక / సామాజిక బుల్లీయింగ్ (స్నేహ బృందాల నుండి బహిష్కరించడం, పుకార్లు వ్యాప్తి చేయడం, నవ్వులపాలు చేయడం), 3. సైబర్ బుల్లీయింగ్ (సోషల్ మీడియా, వాట్సాప్ గ్రూపులు లేదా ఆన్‌లైన్ గేమింగ్‌లో అసభ్య సందేశాలు పంపడం, తప్పుడు ఫోటోలు ప్రచారం చేయడం). సైబర్ బుల్లీయింగ్ అనేది 24 గంటలూ జరిగే అవకాశం ఉండటంతో పిల్లలు నిరంతరం భయాందోళనలకు గురవుతారు." }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("h4", { className: "font-semibold text-sm text-slate-900 dark:text-slate-100 flex items-center gap-2", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(CircleCheck, { className: "h-4 w-4 text-emerald-600" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: "డిజిటల్ అవేర్‌నెస్ చిట్కా" })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-slate-600 dark:text-slate-400", children: "పిల్లలు ఆన్‌లైన్ గేమింగ్ లేదా సోషల్ మీడియాలో ఎక్కువ సమయం గడిపేటప్పుడు ఎవరితో చాట్ చేస్తున్నారో స్నేహపూర్వకంగా గమనించండి. వేధింపులు కనిపిస్తే స్క్రీన్‌షాట్లు తీసి భద్రపరచండి." })
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("h2", { id: "identifying-warning-signs", className: "text-2xl font-bold text-slate-900 dark:text-white pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center gap-2", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx(Shield, { className: "h-6 w-6 text-brand-primary" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: "2. పిల్లలు బుల్లీయింగ్‌కు గురవుతున్నారని తెలిపే ముఖ్యమైన హెచ్చరిక సంకేతాలు (Warning Signs)" })
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { children: "చాలా సందర్భాల్లో పిల్లలు భయం వల్ల లేదా సిగ్గు వల్ల తమకు జరుగుతున్న వేధింపులను తల్లిదండ్రులకు నేరుగా చెప్పలేరు. తల్లిదండ్రులు వారి ప్రవర్తనలో వచ్చే మార్పులను జాగ్రత్తగా గమనించాలి: అకస్మాత్తుగా స్కూల్‌కు వెళ్లడానికి నిరాకరించడం, తరచుగా తలనొప్పి లేదా కడుపునొప్పి అని సాకులు చెప్పడం, పుస్తకాలు లేదా బట్టలు చిరిగిపోయి రావడం, అకారణంగా నిద్రలేమి లేదా పీడకలలు రావడం, స్నేహితులతో కలవకుండా గదిలో ఒంటరిగా గడపడం, ఆకస్మికంగా గ్రేడ్లు పడిపోవడం మరియు అధిక కోపం లేదా విచారం ప్రదర్శించడం. ఈ మార్పులను కేవలం మొండితనం అనుకోకుండా, సమస్య తీవ్రతను గ్రహించాలి." }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("h4", { className: "font-semibold text-sm text-slate-900 dark:text-slate-100 flex items-center gap-2", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(CircleCheck, { className: "h-4 w-4 text-emerald-600" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: "పరిశీలన సూత్రం" })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-slate-600 dark:text-slate-400", children: "స్కూల్ నుండి వచ్చిన వెంటనే పిల్లల ముఖ కవళికలను గమనించండి. సాధారణ ప్రశ్నల కంటే, 'ఈరోజు స్కూల్లో నిన్ను నవ్వించిన విషయం ఏంటి? బాధపెట్టిన విషయం ఏంటి?' అని అడగడం వల్ల నిజాలు బయటకు వస్తాయి." })
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("h2", { id: "open-communication-and-trust", className: "text-2xl font-bold text-slate-900 dark:text-white pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center gap-2", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx(Shield, { className: "h-6 w-6 text-brand-primary" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: "3. పిల్లలతో సున్నితంగా మాట్లాడే విధానం: భయం తొలగించి భరోసా కల్పించడం (Compassionate Communication)" })
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { children: "పిల్లలు వేధింపుల గురించి చెప్పినప్పుడు తల్లిదండ్రులు అసహనానికి గురికాకూడదు. 'నువ్వు కూడా తిప్పి కొట్టలేకపోయావా?' లేదా 'నీవల్లే అలా జరిగిందేమో' అని వారిని నిందించడం తీవ్రమైన మానసిక గాయాన్ని మిగులుస్తుంది. బదులుగా, 'నువ్వు చెప్పినందుకు చాలా సంతోషం, నువ్వు ఏ తప్పూ చేయలేదు, నేను నీకు అండగా ఉంటాను' అని భరోసా ఇవ్వాలి. పిల్లలకు తమ తల్లిదండ్రులు తమ వెంటే ఉన్నారనే నమ్మకం కలిగినప్పుడే వారిలో ఆత్మస్థైర్యం పెరుగుతుంది. వారు చెప్పే ప్రతి మాటను ఓపికగా విని, వారి భావోద్వేగాలను గౌరవించండి." }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("h4", { className: "font-semibold text-sm text-slate-900 dark:text-slate-100 flex items-center gap-2", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(CircleCheck, { className: "h-4 w-4 text-emerald-600" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: "సానుభూతి సంభాషణ చిట్కా" })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-slate-600 dark:text-slate-400", children: "ఎప్పుడూ పిల్లల అనుభవాలను చిన్నచూపు చూడకండి. వారు ఎదుర్కొంటున్న మానసిక ఘర్షణకు సంపూర్ణ మద్దతు ప్రకటించి, పరిష్కారం దిశగా ఆలోచించండి." })
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("h2", { id: "collaborating-with-school", className: "text-2xl font-bold text-slate-900 dark:text-white pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center gap-2", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx(Shield, { className: "h-6 w-6 text-brand-primary" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: "4. పాఠశాల యాజమాన్యం మరియు ఉపాధ్యాయులతో సమన్వయం చేసుకునే మార్గాలు (Action with School Authorities)" })
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { children: "బుల్లీయింగ్ సమస్యను పరిష్కరించడంలో పాఠశాల పాత్ర అత్యంత కీలకం. సమస్య తెలిసిన వెంటనే ఆవేశంతో ఇతర పిల్లల తల్లిదండ్రులతో గొడవకు దిగడం కంటే, పాఠశాల ప్రిన్సిపాల్ మరియు క్లాస్ టీచర్‌తో అధికారిక సమావేశాన్ని ఏర్పాటు చేసుకోవడం ఉత్తమం. జరిగిన సంఘటనల వివరాలను (తేదీలు, ప్రదేశం, సాక్షులు) లిఖితపూర్వకంగా అందించండి. సీబీఎస్‌ఈ మరియు రాష్ట్ర విద్యాబోర్డుల నిబంధనల ప్రకారం ప్రతి పాఠశాలలోనూ 'యాంటీ-బుల్లీయింగ్ కమిటీ' (Anti-Bullying Committee) తప్పనిసరిగా ఉండాలి. పాఠశాల తీసుకునే దిద్దుబాటు చర్యలను నిరంతరం పర్యవేక్షించండి." }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("h4", { className: "font-semibold text-sm text-slate-900 dark:text-slate-100 flex items-center gap-2", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(CircleCheck, { className: "h-4 w-4 text-emerald-600" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: "చట్టపరమైన హక్కుల స్పృహ" })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-slate-600 dark:text-slate-400", children: "పాఠశాలలో రక్షణ చర్యలు సక్రమంగా లేకపోతే విద్యాశాఖ అధికారులకు లేదా పిల్లల హక్కుల పరిరక్షణ కమిషన్ (SCPCR)కు ఫిర్యాదు చేసే హక్కు తల్లిదండ్రులకు ఉంది." })
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("h2", { id: "building-resilience-and-helpline", className: "text-2xl font-bold text-slate-900 dark:text-white pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center gap-2", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx(Shield, { className: "h-6 w-6 text-brand-primary" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: "5. పిల్లల్లో ఆత్మవిశ్వాసాన్ని పెంపొందించడం & జాతీయ హెల్ప్‌లైన్ల సహకారం (Helplines & Long-term Support)" })
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { children: "పిల్లలకు ఆత్మరక్షణ (Self-defense), కమ్యూనికేషన్ స్కిల్స్, మరియు నో చెప్పే ధైర్యాన్ని నేర్పించడం వల్ల వారు భవిష్యత్తులోనూ వేధింపులను ధైర్యంగా ఎదుర్కొంటారు. బుల్లీయింగ్ వల్ల తీవ్రమైన మానసిక ఆందోళన లేదా డిప్రెషన్‌కు లోనైన పిల్లలకు చైల్డ్ సైకాలజిస్ట్ లేదా కౌన్సిలర్ ద్వారా కాగ్నిటివ్ బిహేవియరల్ థెరపీ (CBT) ఇప్పించడం మంచిది. ఏదైనా అత్యవసర పరిస్థితుల్లో లేదా తీవ్రమైన వేధింపుల సమయంలో కేంద్ర ప్రభుత్వ ఉచిత చైల్డ్‌లైన్ 1098 (Childline 1098) లేదా జాతీయ అత్యవసర నంబర్ 112 ను వెంటనే సంప్రదించవచ్చు." }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("h4", { className: "font-semibold text-sm text-slate-900 dark:text-slate-100 flex items-center gap-2", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(CircleCheck, { className: "h-4 w-4 text-emerald-600" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: "ఉచిత హెల్ప్‌లైన్ సమాచారం" })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-slate-600 dark:text-slate-400", children: "చైల్డ్‌లైన్ 1098 కి కాల్ చేసి పిల్లలపై జరిగే శారీరక, మానసిక వేధింపులపై 24/7 ఉచిత సహాయం మరియు రక్షణ పొందవచ్చు." })
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-8 p-6 rounded-3xl bg-brand-primary/10 border border-brand-primary/30 space-y-3", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("h3", { className: "text-xl font-bold text-brand-primary flex items-center gap-2", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Phone, { className: "h-5 w-5" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: "తక్షణ అత్యవసర సహాయం & కౌన్సెలింగ్" })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-slate-700 dark:text-slate-300", children: "మీరు తీవ్రమైన మానసిక ఆందోళనలో ఉన్నారా? ప్రభుత్వ ఉచిత జాతీయ హెల్ప్‌లైన్లను ఇప్పుడే సంప్రదించండి:" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-wrap gap-3 pt-2", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("a", { href: "tel:14416", className: "px-4 py-2 bg-brand-primary text-white font-bold rounded-xl text-sm shadow hover:opacity-90 transition", children: "📞 Tele-MANAS: 14416 (24/7 తెలుగు)" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("a", { href: "tel:112", className: "px-4 py-2 bg-rose-600 text-white font-bold rounded-xl text-sm shadow hover:bg-rose-700 transition", children: "🚨 జాతీయ ఎమర్జెన్సీ: 112" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("a", { href: "tel:1098", className: "px-4 py-2 bg-indigo-600 text-white font-bold rounded-xl text-sm shadow hover:bg-indigo-700 transition", children: "🛡️ చైల్డ్‌లైన్: 1098" })
+        ] })
+      ] })
+    ] })
   }
 ];
 function getBlogArticleBySlug(slug) {
@@ -2577,7 +2687,7 @@ const Route$4 = createFileRoute("/child-protection")({
   }),
   component: lazyRouteComponent($$splitComponentImporter$2, "component")
 });
-const $$splitComponentImporter$1 = () => import("./index-BOBXk8XT.mjs");
+const $$splitComponentImporter$1 = () => import("./index-Dqju7PfW.mjs");
 const Route$3 = createFileRoute("/")({
   head: () => ({
     meta: [{
@@ -3115,7 +3225,7 @@ const stories = [
     ] })
   }
 ];
-const $$splitComponentImporter = () => import("../_storyId-ySEFTEbo.mjs");
+const $$splitComponentImporter = () => import("../_storyId-D09Nla3y.mjs");
 const Route$1 = createFileRoute("/stories/$storyId")({
   loader: ({
     params
