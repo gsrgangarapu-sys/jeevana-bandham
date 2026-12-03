@@ -16,10 +16,7 @@
 
 import fs from 'fs';
 import path from 'path';
-import { execSync } from 'child_process';
 import { fileURLToPath } from 'url';
-import { sendGoogleChatNotification } from './notify-chat.js';
-import { submitIndexNow } from '../indexnow.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -1119,7 +1116,7 @@ function generateArticleCode(topic) {
     titleEn: "${topic.titleEn.replace(/"/g, '\\"')}",
     subtitle: "${topic.subtitle.replace(/"/g, '\\"')}",
     category: "${topic.category}",
-    status: "published",
+    status: "draft",
     readTime: "${topic.readTime}",
     date: "${dateStr}",
     updatedDate: "${currentDate}",
@@ -1198,8 +1195,6 @@ function generateArticleCode(topic) {
 export async function runDailyAutoBlog() {
   console.log("=== Jeevana Bandham Daily Blog Auto-Publisher Starting ===");
   const blogFilePath = path.join(REPO_ROOT, "src/data/blogArticles.tsx");
-  const sitemapXmlPath = path.join(REPO_ROOT, "public/sitemap.xml");
-  const llmsTxtPath = path.join(REPO_ROOT, "public/llms.txt");
 
   if (!fs.existsSync(blogFilePath)) {
     throw new Error(`blogArticles.tsx not found at ${blogFilePath}`);
@@ -1217,13 +1212,7 @@ export async function runDailyAutoBlog() {
   }
 
   if (!selectedTopic) {
-    console.log("All cataloged topics are already written and published! Site is 100% covered.");
-    await sendGoogleChatNotification({
-      title: "All Telugu Pillar Articles Published",
-      subtitle: "Jeevana Bandham Daily SEO Automation",
-      text: "All 17+ core topics in the Telugu family support catalog are published. Monitoring search rankings and keyword impressions.",
-      status: "SUCCESS"
-    });
+    console.log("No unpublished catalog topics remain.");
     return;
   }
 
@@ -1231,111 +1220,10 @@ export async function runDailyAutoBlog() {
 
   // 1. Generate article code and insert before `export function getAllBlogArticles`
   const articleSnippet = generateArticleCode(selectedTopic);
-  const closingMarker = "export function getAllBlogArticles()";
-  const insertionPoint = existingContent.lastIndexOf(closingMarker);
-
-  if (insertionPoint === -1) {
-    throw new Error("Could not find insertion marker in blogArticles.tsx");
-  }
-
-  // Find the last `];` before the export function
-  const arrayEndIndex = existingContent.lastIndexOf("];", insertionPoint);
-  if (arrayEndIndex === -1) {
-    throw new Error("Could not find closing array marker `];` in blogArticles.tsx");
-  }
-
-  let before = existingContent.slice(0, arrayEndIndex).trimEnd();
-  if (before.endsWith("}") && !before.endsWith("},")) {
-    before += ",";
-  }
-
-  const updatedContent = before + "\n" + articleSnippet + "\n" + existingContent.slice(arrayEndIndex);
-
-  fs.writeFileSync(blogFilePath, updatedContent, 'utf8');
-  console.log(`[Success] Written new article to ${blogFilePath}`);
-
-  // 2. Update public/sitemap.xml
-  const today = new Date().toISOString().split('T')[0];
-  if (fs.existsSync(sitemapXmlPath)) {
-    let sitemap = fs.readFileSync(sitemapXmlPath, 'utf8');
-    const newSitemapEntry = `  <url>
-    <loc>https://www.jeevanabandham.online/blog/${selectedTopic.slug}</loc>
-    <lastmod>${today}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>`;
-    
-    if (!sitemap.includes(`/blog/${selectedTopic.slug}`)) {
-      sitemap = sitemap.replace("</urlset>", `${newSitemapEntry}\n</urlset>`);
-      fs.writeFileSync(sitemapXmlPath, sitemap, 'utf8');
-      console.log(`[Success] Added ${selectedTopic.slug} to public/sitemap.xml`);
-    }
-  }
-
-  // 3. Update public/llms.txt
-  if (fs.existsSync(llmsTxtPath)) {
-    let llms = fs.readFileSync(llmsTxtPath, 'utf8');
-    const llmEntry = `- [${selectedTopic.title}](https://www.jeevanabandham.online/blog/${selectedTopic.slug}): ${selectedTopic.excerpt}`;
-    if (!llms.includes(selectedTopic.slug)) {
-      llms += `\n${llmEntry}`;
-      fs.writeFileSync(llmsTxtPath, llms, 'utf8');
-      console.log(`[Success] Added ${selectedTopic.slug} to public/llms.txt`);
-    }
-  }
-
-  // 4. Build, Stage, Commit, Push & Deploy to Vercel
-  try {
-    console.log("Building production bundle (SSR and static routes)...");
-    execSync("npm run build", { cwd: REPO_ROOT, stdio: "inherit" });
-
-    console.log("Staging git changes including prebuilt Vercel output...");
-    execSync("git add src/data/blogArticles.tsx public/sitemap.xml public/llms.txt public/c7a8b9e0f1d24c5b8a9e0f1d2c3b4a5d.txt scripts/indexnow.js scripts/seo-automation/daily-auto-blog.js .vercel/output .gitignore", { cwd: REPO_ROOT, stdio: "inherit" });
-    const commitMsg = `feat(blog): publish daily Telugu SEO guide - ${selectedTopic.titleEn} [${selectedTopic.slug}]`;
-    execSync(`git commit -m "${commitMsg}"`, { cwd: REPO_ROOT, stdio: "inherit" });
-    console.log("Pushing to GitHub remote main...");
-    execSync("git push origin main", { cwd: REPO_ROOT, stdio: "inherit" });
-    console.log("Successfully pushed to GitHub origin main!");
-
-    try {
-      console.log("Deploying prebuilt production release directly to Vercel...");
-      execSync("npx vercel deploy --prebuilt --prod", { cwd: REPO_ROOT, stdio: "inherit" });
-      console.log("Vercel production deployment completed successfully!");
-    } catch (deployErr) {
-      console.warn(`Direct Vercel deploy encountered a non-fatal warning: ${deployErr.message}`);
-    }
-  } catch (gitErr) {
-    console.warn(`Build or Git commit/push encountered a step: ${gitErr.message}`);
-  }
-
-  const postUrl = `https://www.jeevanabandham.online/blog/${selectedTopic.slug}`;
-
-  // 5. Submit to Search Engine Indexers via IndexNow
-  try {
-    console.log("Submitting new post to search engines via IndexNow...");
-    await submitIndexNow([postUrl, "https://www.jeevanabandham.online/sitemap.xml"]);
-  } catch (inErr) {
-    console.warn("IndexNow submission warning:", inErr.message);
-  }
-
-  // 6. Send Google Chat Notification
-  await sendGoogleChatNotification({
-    title: `కొత్త తెలుగు ఆర్టికల్ ప్రచురితమైంది: ${selectedTopic.title.slice(0, 45)}...`,
-    subtitle: `జీవన బంధం రోజువారీ SEO బ్లాగ్ ఆటోమేషన్ (${today})`,
-    text: `*వర్గం:* ${selectedTopic.category}\n*లక్ష్య కీవర్డ్:* ${selectedTopic.primaryKeyword}\n*చదివే సమయం:* ${selectedTopic.readTime}\n*ఎక్సర్పట్:* ${selectedTopic.excerpt}`,
-    url: postUrl,
-    status: "SUCCESS",
-    fields: [
-      { label: "కానానికల్ URL", value: postUrl },
-      { label: "ప్రధాన కీవర్డ్స్", value: [selectedTopic.primaryKeyword, ...selectedTopic.secondaryKeywords.slice(0, 3)].join(", ") }
-    ]
-  });
-
-  console.log("=== Jeevana Bandham Daily Auto-Blog Complete ===");
+  console.log(articleSnippet);
+  console.log("Draft only. Verify sources and obtain appropriate subject-matter review before publication.");
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  runDailyAutoBlog().catch(err => {
-    console.error("Fatal error in daily auto-blog:", err);
-    process.exit(1);
-  });
+  await runDailyAutoBlog();
 }

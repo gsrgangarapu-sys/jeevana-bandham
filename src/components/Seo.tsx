@@ -84,8 +84,8 @@ export function Seo({
           url: "https://i.ibb.co/nNy5WSYw/home.png",
         },
       },
-      datePublished: publishedTime || "2026-11-15",
-      dateModified: modifiedTime || publishedTime || "2026-11-17",
+      ...(publishedTime ? { datePublished: publishedTime } : {}),
+      ...(modifiedTime ? { dateModified: modifiedTime } : {}),
       inLanguage: "te",
     });
   }

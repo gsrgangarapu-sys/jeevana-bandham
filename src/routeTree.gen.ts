@@ -11,8 +11,8 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as VasusStoryRouteImport } from './routes/vasus-story'
 import { Route as SupportRouteImport } from './routes/support'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as PreMarriageRouteImport } from './routes/pre-marriage'
+import { Route as EditorialPolicyRouteImport } from './routes/editorial-policy'
 import { Route as ChildProtectionRouteImport } from './routes/child-protection'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
@@ -29,14 +29,14 @@ const SupportRoute = SupportRouteImport.update({
   path: '/support',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const PreMarriageRoute = PreMarriageRouteImport.update({
   id: '/pre-marriage',
   path: '/pre-marriage',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EditorialPolicyRoute = EditorialPolicyRouteImport.update({
+  id: '/editorial-policy',
+  path: '/editorial-policy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ChildProtectionRoute = ChildProtectionRouteImport.update({
@@ -68,8 +68,8 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/child-protection': typeof ChildProtectionRoute
+  '/editorial-policy': typeof EditorialPolicyRoute
   '/pre-marriage': typeof PreMarriageRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/support': typeof SupportRoute
   '/vasus-story': typeof VasusStoryRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -79,8 +79,8 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/child-protection': typeof ChildProtectionRoute
+  '/editorial-policy': typeof EditorialPolicyRoute
   '/pre-marriage': typeof PreMarriageRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/support': typeof SupportRoute
   '/vasus-story': typeof VasusStoryRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -91,8 +91,8 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/child-protection': typeof ChildProtectionRoute
+  '/editorial-policy': typeof EditorialPolicyRoute
   '/pre-marriage': typeof PreMarriageRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/support': typeof SupportRoute
   '/vasus-story': typeof VasusStoryRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -104,8 +104,8 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/child-protection'
+    | '/editorial-policy'
     | '/pre-marriage'
-    | '/sitemap.xml'
     | '/support'
     | '/vasus-story'
     | '/blog/$slug'
@@ -115,8 +115,8 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/child-protection'
+    | '/editorial-policy'
     | '/pre-marriage'
-    | '/sitemap.xml'
     | '/support'
     | '/vasus-story'
     | '/blog/$slug'
@@ -126,8 +126,8 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/child-protection'
+    | '/editorial-policy'
     | '/pre-marriage'
-    | '/sitemap.xml'
     | '/support'
     | '/vasus-story'
     | '/blog/$slug'
@@ -138,8 +138,8 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ChildProtectionRoute: typeof ChildProtectionRoute
+  EditorialPolicyRoute: typeof EditorialPolicyRoute
   PreMarriageRoute: typeof PreMarriageRoute
-  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SupportRoute: typeof SupportRoute
   VasusStoryRoute: typeof VasusStoryRoute
   BlogSlugRoute: typeof BlogSlugRoute
@@ -163,18 +163,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SupportRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/pre-marriage': {
       id: '/pre-marriage'
       path: '/pre-marriage'
       fullPath: '/pre-marriage'
       preLoaderRoute: typeof PreMarriageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/editorial-policy': {
+      id: '/editorial-policy'
+      path: '/editorial-policy'
+      fullPath: '/editorial-policy'
+      preLoaderRoute: typeof EditorialPolicyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/child-protection': {
@@ -218,8 +218,8 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ChildProtectionRoute: ChildProtectionRoute,
+  EditorialPolicyRoute: EditorialPolicyRoute,
   PreMarriageRoute: PreMarriageRoute,
-  SitemapDotxmlRoute: SitemapDotxmlRoute,
   SupportRoute: SupportRoute,
   VasusStoryRoute: VasusStoryRoute,
   BlogSlugRoute: BlogSlugRoute,

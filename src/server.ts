@@ -39,10 +39,23 @@ async function normalizeCatastrophicSsrResponse(response: Response): Promise<Res
 
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    const url = new URL(request.url);
+    const vercelHost = url.hostname.endsWith(".vercel.app");
+    if (vercelHost && (url.hostname === "jeevana-bandham-93v6.vercel.app" || process.env.VERCEL_ENV === "production") &&
+        (request.method === "GET" || request.method === "HEAD")) {
+      url.hostname = "www.jeevanabandham.online";
+      url.protocol = "https:";
+      url.port = "";
+      return Response.redirect(url, 308);
+    }
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      return await normalizeCatastrophicSsrResponse(response);
+      const normalized = await normalizeCatastrophicSsrResponse(response);
+      if (!vercelHost) return normalized;
+      const headers = new Headers(normalized.headers);
+      headers.set("x-robots-tag", "noindex");
+      return new Response(normalized.body, { status: normalized.status, headers });
     } catch (error) {
       console.error(error);
       return new Response(renderErrorPage(), {

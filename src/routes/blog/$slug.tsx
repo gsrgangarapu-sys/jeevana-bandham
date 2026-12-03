@@ -41,7 +41,7 @@ export const Route = createFileRoute("/blog/$slug")({
         { property: "og:url", content: url },
         { property: "og:type", content: "article" },
         { property: "og:image", content: "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=1200&q=80" },
-        { property: "article:published_time", content: article.updatedDate },
+        { property: "article:modified_time", content: article.updatedDate },
         { property: "article:section", content: article.category },
         { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:title", content: title },
@@ -99,6 +99,8 @@ export function BlogPostPage() {
         description={article.metaDescription}
         url={`https://www.jeevanabandham.online/blog/${article.slug}`}
         type="article"
+        author="జీవన బంధం"
+        modifiedTime={article.updatedDate}
         breadcrumbs={[
           { name: "Home", url: "https://www.jeevanabandham.online/" },
           { name: "Blog", url: "https://www.jeevanabandham.online/blog" },
@@ -191,8 +193,8 @@ export function BlogPostPage() {
               <ShieldCheck className="size-6" />
             </div>
             <div>
-              <div className="text-sm font-bold text-foreground">{article.author.name}</div>
-              <div className="text-xs text-muted-foreground">{article.author.role}</div>
+              <Link className="text-sm font-bold text-foreground underline" to="/editorial-policy">జీవన బంధం</Link>
+              <div className="text-xs text-muted-foreground">ప్రచురణకర్త</div>
             </div>
           </div>
         </div>

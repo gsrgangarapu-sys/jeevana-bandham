@@ -170,14 +170,19 @@ function HeroCarousel() {
   return (
     <div className="relative rounded-[2rem] shadow-warm aspect-[4/3] border border-brand-warm/20 hidden lg:block overflow-hidden w-full max-w-[600px] hover:scale-[1.02] transition-transform duration-500">
       {heroImages.map((img, i) => (
-        <img
-          key={i}
-          src={img}
-          alt={`Hero hopeful moment ${i + 1}`}
-          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${
-            i === index ? "opacity-100" : "opacity-0"
-          }`}
-        />
+        <picture key={i}>
+          <source media="(min-width: 1024px)" srcSet={img} />
+          <img
+            src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
+            alt=""
+            width={800}
+            height={600}
+            loading={i === 0 ? "eager" : "lazy"}
+            decoding="async"
+            className={"absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 " +
+              (i === index ? "opacity-100" : "opacity-0")}
+          />
+        </picture>
       ))}
       <div className="absolute bottom-5 left-1/2 -translate-x-1/2 flex gap-2 z-10">
         {heroImages.map((_, i) => (

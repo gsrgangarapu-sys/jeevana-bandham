@@ -1,0 +1,29 @@
+name: Production build and SEO validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build the Vercel production bundle
+        env:
+          VERCEL: '1'
+        run: npm run build
+      - name: Verify sitemap and production SSR
+        run: npm run seo:verify
