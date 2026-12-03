@@ -1,28 +1,37 @@
 /**
  * IndexNow Instant Submitter for Jeevana Bandham
- * Submits all pages and new Telugu blog guides to Bing, Yandex, Seznam, and IndexNow endpoints.
+ * Submits all pages from public/sitemap.xml (or provided URLs) to Bing, Yandex, Seznam, and IndexNow endpoints.
  */
 
+import fs from 'fs';
+import path from 'path';
 import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const key = "c7a8b9e0f1d24c5b8a9e0f1d2c3b4a5d";
 const host = "www.jeevanabandham.online";
 const keyLocation = `https://${host}/${key}.txt`;
 
-const defaultUrlList = [
-  `https://${host}/`,
-  `https://${host}/blog`,
-  `https://${host}/support`,
-  `https://${host}/pre-marriage`,
-  `https://${host}/child-protection`,
-  `https://${host}/stories`,
-  `https://${host}/vasus-story`,
-  `https://${host}/blog/pre-marriage-financial-transparency-guide`,
-  `https://${host}/blog/resolving-in-laws-conflicts-in-telugu-families`,
-  `https://${host}/blog/how-to-overcome-depression-and-suicidal-thoughts`
-];
+function getUrlsFromSitemap() {
+  const sitemapPath = path.resolve(__dirname, '../public/sitemap.xml');
+  if (fs.existsSync(sitemapPath)) {
+    const xml = fs.readFileSync(sitemapPath, 'utf-8');
+    const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1].trim());
+    if (urls.length > 0) return urls;
+  }
+  return [
+    `https://${host}/`,
+    `https://${host}/blog`,
+    `https://${host}/support`,
+    `https://${host}/pre-marriage`,
+    `https://${host}/child-protection`,
+    `https://${host}/vasus-story`
+  ];
+}
 
-export async function submitIndexNow(urls = defaultUrlList) {
+export async function submitIndexNow(urls = getUrlsFromSitemap()) {
   const payload = {
     host,
     key,

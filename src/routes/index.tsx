@@ -28,7 +28,9 @@ export const Route = createFileRoute("/")({
         name: "keywords",
         content: "జీవన బంధం, Jeevana Bandham, family counseling Telugu, suicide prevention, mental health Telugu, online counseling Telugu, divorce counseling"
       },
-      { property: "og:title", content: "జీవన బంధం — Jeevana Bandham" },
+            { name: "robots", content: "index, follow, max-snippet:-1, max-image-preview:large" },
+{ property: "og:title", content: "జీవన బంధం — Jeevana Bandham" },
+      { property: "og:url", content: "https://www.jeevanabandham.online/" },
       {
         property: "og:description",
         content: "ఒక నిర్ణయం రెండు జీవితాలను విరిచేస్తుంది. ఒక నిమిషం ఆగితే కుటుంబం కాపాడబడుతుంది.",
@@ -38,6 +40,7 @@ export const Route = createFileRoute("/")({
       { name: "twitter:title", content: "జీవన బంధం | Jeevana Bandham" },
       { name: "twitter:description", content: "మీ జీవితం చాలా విలువైనది. ఎమర్జెన్సీ సహాయం, కౌన్సెలింగ్ కోసం ఇక్కడ క్లిక్ చేయండి." },
     ],
+    links: [{ rel: "canonical", href: "https://www.jeevanabandham.online/" }],
   }),
   component: Home,
 });

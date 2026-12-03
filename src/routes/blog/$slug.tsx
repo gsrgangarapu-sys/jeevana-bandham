@@ -14,10 +14,10 @@ export const Route = createFileRoute("/blog/$slug")({
     if (!article) {
       throw notFound();
     }
-    return { article };
+    return { slug: params.slug };
   },
-  head: ({ loaderData }) => {
-    const article = loaderData?.article;
+  head: ({ params }) => {
+    const article = getBlogArticleBySlug(params.slug);
     if (!article) {
       return {
         meta: [
@@ -67,7 +67,8 @@ export const Route = createFileRoute("/blog/$slug")({
 });
 
 export function BlogPostPage() {
-  const { article } = Route.useLoaderData();
+  const { slug } = Route.useLoaderData();
+  const article = getBlogArticleBySlug(slug)!;
 
   const [copiedLink, setCopiedLink] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);

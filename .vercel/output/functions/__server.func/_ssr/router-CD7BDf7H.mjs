@@ -215,8 +215,14 @@ const Route$8 = createFileRoute("/vasus-story")({
       name: "keywords",
       content: "Telugu true love story, husband wife relationship Telugu, romantic stories Telugu, inspirational love story, real life story Telugu"
     }, {
+      name: "robots",
+      content: "index, follow, max-snippet:-1, max-image-preview:large"
+    }, {
       property: "og:title",
       content: "వాసు ప్రేమకథ – నా మొదటి ప్రేమ"
+    }, {
+      property: "og:url",
+      content: "https://www.jeevanabandham.online/vasus-story"
     }, {
       property: "og:description",
       content: "ఒక హాల్ టికెట్లో మొదలైన అందమైన ప్రయాణం. జీవితంలో ప్రేమ మరియు బంధం యొక్క విలువను తెలిపే కథ."
@@ -232,6 +238,10 @@ const Route$8 = createFileRoute("/vasus-story")({
     }, {
       name: "twitter:description",
       content: "నిజమైన ప్రేమకు నిదర్శనం ఈ కథ."
+    }],
+    links: [{
+      rel: "canonical",
+      href: "https://www.jeevanabandham.online/vasus-story"
     }]
   }),
   component: lazyRouteComponent($$splitComponentImporter$5, "component")
@@ -248,8 +258,14 @@ const Route$7 = createFileRoute("/support")({
       name: "keywords",
       content: "suicide helpline Telugu, emotional support Telugu, mental health crisis Telugu, depression help Telugu, domestic violence help Telugu, free counseling Telugu"
     }, {
+      name: "robots",
+      content: "index, follow, max-snippet:-1, max-image-preview:large"
+    }, {
       property: "og:title",
       content: "మేము మీకు తోడుగా ఉన్నాము | మీరు ఒంటరివారు కాదు"
+    }, {
+      property: "og:url",
+      content: "https://www.jeevanabandham.online/support"
     }, {
       property: "og:description",
       content: "మీ సమస్య ఎంత పెద్దదైనా పరిష్కారం ఉంటుంది. మాట్లాడండి. మా నిపుణులు మీకు సహాయం చేయడానికి సిద్ధంగా ఉన్నారు."
@@ -265,6 +281,10 @@ const Route$7 = createFileRoute("/support")({
     }, {
       name: "twitter:description",
       content: "మీ జీవితం చాలా విలువైనది. ఎమర్జెన్సీ సహాయం కోసం ఇక్కడ క్లిక్ చేయండి."
+    }],
+    links: [{
+      rel: "canonical",
+      href: "https://www.jeevanabandham.online/support"
     }]
   }),
   component: lazyRouteComponent($$splitComponentImporter$4, "component")
@@ -2586,390 +2606,6 @@ function getRelatedBlogArticles(currentSlug, count = 3) {
   const categoryRelated = candidates.filter((a) => !explicitlyRelated.includes(a) && a.category === current.category);
   return [...explicitlyRelated, ...categoryRelated, ...candidates].slice(0, count);
 }
-const BASE_URL = "https://www.jeevanabandham.online";
-const Route$6 = createFileRoute("/sitemap.xml")({
-  server: {
-    handlers: {
-      GET: async () => {
-        const coreEntries = [
-          { path: "/", priority: "1.0", changefreq: "daily" },
-          { path: "/blog", priority: "0.95", changefreq: "daily" },
-          { path: "/pre-marriage", priority: "0.9", changefreq: "weekly" },
-          { path: "/child-protection", priority: "0.9", changefreq: "weekly" },
-          { path: "/support", priority: "0.9", changefreq: "weekly" },
-          { path: "/vasus-story", priority: "0.85", changefreq: "monthly" }
-        ];
-        const blogEntries = ALL_BLOG_ARTICLES.map((article) => ({
-          path: `/blog/${article.slug}`,
-          priority: "0.85",
-          changefreq: "weekly"
-        }));
-        const allEntries = [...coreEntries, ...blogEntries];
-        const urls = allEntries.map(
-          (e) => `  <url>
-    <loc>${BASE_URL}${e.path}</loc>
-    <lastmod>2026-11-13</lastmod>
-    <changefreq>${e.changefreq}</changefreq>
-    <priority>${e.priority}</priority>
-  </url>`
-        );
-        const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.join("\n")}
-</urlset>`;
-        return new Response(xml, {
-          headers: {
-            "Content-Type": "application/xml; charset=utf-8",
-            "Cache-Control": "public, max-age=3600, stale-while-revalidate=86400"
-          }
-        });
-      }
-    }
-  }
-});
-const $$splitComponentImporter$3 = () => import("./pre-marriage-C0_OL3_0.mjs");
-const Route$5 = createFileRoute("/pre-marriage")({
-  head: () => ({
-    meta: [{
-      title: "ప్రీ-మ్యారేజ్ గైడ్ | జీవన బంధం (Pre-Marriage Guide)"
-    }, {
-      name: "description",
-      content: "వివాహానికి ముందు తప్పక తెలుసుకోవాల్సిన 10 విషయాలు, చెక్ లిస్ట్ మరియు Q&A. ఆనందకరమైన వైవాహిక జీవితానికి మార్గదర్శకం."
-    }, {
-      name: "keywords",
-      content: "pre-marriage guide Telugu, marriage counseling Telugu, before marriage checklist, relationship advice Telugu, wedding preparation Telugu"
-    }, {
-      property: "og:title",
-      content: "ప్రీ-మ్యారేజ్ గైడ్ | జీవన బంధం"
-    }, {
-      property: "og:description",
-      content: "వివాహ బంధంలో అడుగుపెట్టే ముందు యువతీయువకులు తెలుసుకోవాల్సిన అత్యంత ముఖ్యమైన విషయాలు."
-    }, {
-      property: "og:image",
-      content: "https://images.unsplash.com/photo-1529634597503-139d3726fed5?w=1200&q=80"
-    }, {
-      name: "twitter:card",
-      content: "summary_large_image"
-    }, {
-      name: "twitter:title",
-      content: "ప్రీ-మ్యారేజ్ గైడ్ | వివాహానికి ముందు"
-    }, {
-      name: "twitter:description",
-      content: "వివాహానికి ముందు మీరు తప్పక అడగాల్సిన ప్రశ్నలు మరియు గైడ్."
-    }]
-  }),
-  component: lazyRouteComponent($$splitComponentImporter$3, "component")
-});
-const $$splitComponentImporter$2 = () => import("./child-protection-BuUOn-gj.mjs");
-const Route$4 = createFileRoute("/child-protection")({
-  head: () => ({
-    meta: [{
-      title: "పిల్లల రక్షణ – నిర్ణయ సాధనం (పూర్తి విస్తరణ) | జీవన బంధం"
-    }, {
-      name: "description",
-      content: "తల్లిదండ్రులు తీసుకునే ప్రతి నిర్ణయం పిల్లల జీవితంలో ఒక మలుపు. విడాకులు, కుటుంబ సమస్యల వల్ల పిల్లలు ఎదుర్కొనే మానసిక వేదన మరియు తీసుకోవాల్సిన జాగ్రత్తలు."
-    }, {
-      name: "keywords",
-      content: "child protection Telugu, divorce impact on children Telugu, parenting tips Telugu, child psychology Telugu, saving marriage for kids"
-    }, {
-      property: "og:title",
-      content: "పిల్లల రక్షణ – నిర్ణయ సాధనం"
-    }, {
-      property: "og:description",
-      content: "ఒక్క నిర్ణయం... ఒక జీవితాన్ని మార్చేస్తుంది. మీ నిర్ణయానికి ముందు పిల్లల మనసును అర్థం చేసుకోండి."
-    }, {
-      property: "og:image",
-      content: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=1200&q=80"
-    }, {
-      name: "twitter:card",
-      content: "summary_large_image"
-    }]
-  }),
-  component: lazyRouteComponent($$splitComponentImporter$2, "component")
-});
-const $$splitComponentImporter$1 = () => import("./index-Dqju7PfW.mjs");
-const Route$3 = createFileRoute("/")({
-  head: () => ({
-    meta: [{
-      title: "జీవన బంధం — జీవితాన్ని కాపాడే కుటుంబ సహాయ వేదిక"
-    }, {
-      name: "description",
-      content: "కుటుంబాలు, మహిళలు, పిల్లలు, ఒంటరితనంతో బాధపడుతున్న వారికి ప్రేమతో, గౌరవంతో దారి చూపే తెలుగు వేదిక. SOS సహాయం, పిల్లల రక్షణ, విడాకుల ముందు కౌన్సెలింగ్."
-    }, {
-      name: "keywords",
-      content: "జీవన బంధం, Jeevana Bandham, family counseling Telugu, suicide prevention, mental health Telugu, online counseling Telugu, divorce counseling"
-    }, {
-      property: "og:title",
-      content: "జీవన బంధం — Jeevana Bandham"
-    }, {
-      property: "og:description",
-      content: "ఒక నిర్ణయం రెండు జీవితాలను విరిచేస్తుంది. ఒక నిమిషం ఆగితే కుటుంబం కాపాడబడుతుంది."
-    }, {
-      property: "og:image",
-      content: "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=1200&q=80"
-    }, {
-      name: "twitter:card",
-      content: "summary_large_image"
-    }, {
-      name: "twitter:title",
-      content: "జీవన బంధం | Jeevana Bandham"
-    }, {
-      name: "twitter:description",
-      content: "మీ జీవితం చాలా విలువైనది. ఎమర్జెన్సీ సహాయం, కౌన్సెలింగ్ కోసం ఇక్కడ క్లిక్ చేయండి."
-    }]
-  }),
-  component: lazyRouteComponent($$splitComponentImporter$1, "component")
-});
-function Seo({
-  title,
-  description,
-  keywords,
-  url = "https://www.jeevanabandham.online/",
-  image = "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=1200&q=80",
-  type = "website",
-  publishedTime,
-  modifiedTime,
-  author = "జీవన బంధం సంపాదకీయ బృందం",
-  breadcrumbs,
-  faqs,
-  schemaType = "WebSite"
-}) {
-  const schemas = [];
-  if (breadcrumbs && breadcrumbs.length > 0) {
-    schemas.push({
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: breadcrumbs.map((crumb, index) => ({
-        "@type": "ListItem",
-        position: index + 1,
-        name: crumb.name,
-        item: crumb.url
-      }))
-    });
-  }
-  if (faqs && faqs.length > 0) {
-    schemas.push({
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: faqs.map((faq) => ({
-        "@type": "Question",
-        name: faq.question,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: faq.answer
-        }
-      }))
-    });
-  }
-  if (type === "article") {
-    schemas.push({
-      "@context": "https://schema.org",
-      "@type": "Article",
-      mainEntityOfPage: {
-        "@type": "WebPage",
-        "@id": url
-      },
-      headline: title.replace(/ \| జీవన బంధం.*$/, ""),
-      description,
-      image,
-      author: {
-        "@type": "Organization",
-        name: author,
-        url: "https://www.jeevanabandham.online/"
-      },
-      publisher: {
-        "@type": "Organization",
-        name: "జీవన బంధం",
-        logo: {
-          "@type": "ImageObject",
-          url: "https://i.ibb.co/nNy5WSYw/home.png"
-        }
-      },
-      datePublished: publishedTime || "2026-11-15",
-      dateModified: modifiedTime || publishedTime || "2026-11-17",
-      inLanguage: "te"
-    });
-  }
-  return /* @__PURE__ */ jsxRuntimeExports.jsx(jsxRuntimeExports.Fragment, { children: schemas.map((schemaObj, index) => /* @__PURE__ */ jsxRuntimeExports.jsx(
-    "script",
-    {
-      type: "application/ld+json",
-      dangerouslySetInnerHTML: { __html: JSON.stringify(schemaObj) }
-    },
-    index
-  )) });
-}
-const Route$2 = createFileRoute("/blog/")({
-  head: () => ({
-    meta: [
-      { title: "బ్లాగ్ & స్ఫూర్తిదాయక కథలు | జీవన బంధం (Jeevana Bandham Blog)" },
-      {
-        name: "description",
-        content: "వివాహ సమస్యలు, భార్యాభర్తల సంబంధాలు, పిల్లల పెంపకం, ప్రీ-మ్యారేజ్ కౌన్సెలింగ్ మరియు మానసిక ఆరోగ్య పరిరక్షణపై సమగ్ర తెలుగు గైడ్‌లు మరియు ఆర్టికల్స్."
-      },
-      {
-        name: "keywords",
-        content: "జీవన బంధం బ్లాగ్, telugu relationship blog, marriage counselling telugu, pre marriage guide, parenting tips telugu, suicide prevention telugu"
-      },
-      { property: "og:title", content: "బ్లాగ్ & స్ఫూర్తిదాయక కథలు | జీవన బంధం" },
-      { property: "og:description", content: "కుటుంబంలో శాంతి, భార్యాభర్తల అన్యోన్యత మరియు పిల్లల సంరక్షణ కోసం మార్గదర్శక ఆర్టికల్స్." },
-      { property: "og:url", content: "https://www.jeevanabandham.online/blog" },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" }
-    ],
-    links: [{ rel: "canonical", href: "https://www.jeevanabandham.online/blog" }]
-  }),
-  component: BlogArchivePage
-});
-const CATEGORIES = [
-  "All",
-  "వివాహ సమస్యలు (Marriage)",
-  "భార్యాభర్తల బంధం (Relationships)",
-  "కుటుంబ సమస్యలు (Family)",
-  "ప్రీ-మ్యారేజ్ గైడ్ (Pre-Marriage)",
-  "పిల్లల సంరక్షణ (Parenting)",
-  "సింగిల్ పేరెంటింగ్ (Single Parents)",
-  "మానసిక ఆరోగ్యం (Mental Health)",
-  "పిల్లల హక్కులు (Child Safety)"
-];
-function BlogArchivePage() {
-  const [selectedCategory, setSelectedCategory] = reactExports.useState("All");
-  const [searchQuery, setSearchQuery] = reactExports.useState("");
-  const filteredArticles = reactExports.useMemo(() => {
-    return ALL_BLOG_ARTICLES.filter((article) => {
-      const matchesCategory = selectedCategory === "All" || article.category === selectedCategory;
-      const q = searchQuery.toLowerCase().trim();
-      const matchesSearch = !q || article.title.toLowerCase().includes(q) || article.titleEn.toLowerCase().includes(q) || article.excerpt.toLowerCase().includes(q) || article.tags.some((t) => t.toLowerCase().includes(q));
-      return matchesCategory && matchesSearch;
-    });
-  }, [selectedCategory, searchQuery]);
-  return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "min-h-screen bg-background text-foreground flex flex-col", children: [
-    /* @__PURE__ */ jsxRuntimeExports.jsx(
-      Seo,
-      {
-        title: "బ్లాగ్ & స్ఫూర్తిదాయక కథలు | జీవన బంధం",
-        description: "కుటుంబ సంబంధాలు, వివాహ సలహాలు, పిల్లల సంరక్షణ మరియు మానసిక ఆరోగ్య మార్గదర్శకాలు.",
-        url: "https://www.jeevanabandham.online/blog",
-        breadcrumbs: [
-          { name: "Home", url: "https://www.jeevanabandham.online/" },
-          { name: "Blog", url: "https://www.jeevanabandham.online/blog" }
-        ]
-      }
-    ),
-    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "bg-rose-600 text-white py-2 px-4 text-xs sm:text-sm font-medium text-center", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: "🚨 అత్యవసర సహాయం / తీవ్ర మానసిక ఒత్తిడికి 24/7 ఉచిత హెల్ప్‌లైన్: " }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("a", { href: "tel:14416", className: "underline font-bold ml-1", children: "Tele-MANAS: 14416" }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "mx-2", children: "|" }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("a", { href: "tel:112", className: "underline font-bold", children: "ఎమర్జెన్సీ: 112" })
-    ] }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx("nav", { className: "sticky top-0 z-50 bg-background/90 backdrop-blur-md border-b border-border", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsxs(Link, { to: "/", className: "flex items-center gap-2 group", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-2xl", children: "🌱" }),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-col", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-extrabold text-lg text-foreground group-hover:text-rose-600 transition", children: "జీవన బంధం" }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-[10px] text-muted-foreground tracking-wider uppercase", children: "Jeevana Bandham" })
-        ] })
-      ] }),
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-3", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx(Link, { to: "/pre-marriage", className: "text-xs sm:text-sm font-semibold hover:text-rose-600 transition", children: "ప్రీ-మ్యారేజ్" }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx(Link, { to: "/child-protection", className: "text-xs sm:text-sm font-semibold hover:text-rose-600 transition", children: "పిల్లల రక్షణ" }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx(Link, { to: "/support", className: "px-3 py-1.5 rounded-full bg-rose-600 text-white text-xs sm:text-sm font-bold hover:bg-rose-700 transition", children: "SOS సహాయం" })
-      ] })
-    ] }) }),
-    /* @__PURE__ */ jsxRuntimeExports.jsxs("header", { className: "max-w-4xl mx-auto px-4 sm:px-6 pt-12 pb-8 text-center", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-100 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 text-xs font-bold uppercase tracking-wider mb-4", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx(BookOpen, { className: "h-3.5 w-3.5" }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: "కుటుంబ మార్గదర్శక వేదిక" })
-      ] }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { className: "text-3xl sm:text-5xl font-extrabold text-foreground tracking-tight leading-tight", children: "జీవన బంధం కథలు & మార్గదర్శక బ్లాగ్" }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-base sm:text-lg text-muted-foreground mt-4 max-w-2xl mx-auto leading-relaxed", children: "వివాహంలో శాంతి, భార్యాభర్తల అన్యోన్యత, పిల్లల ఎదుగుదల మరియు కష్ట కాలంలో ఆశను నింపే ఆచరణాత్మక వ్యాసాలు." }),
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative mt-8 max-w-xl mx-auto", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx(Search, { className: "absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx(
-          "input",
-          {
-            type: "text",
-            placeholder: "శీర్షిక లేదా కీవర్డ్ ద్వారా వెతకండి (ఉదా: పెళ్లి, గొడవలు, పిల్లలు, కౌన్సెలింగ్)...",
-            value: searchQuery,
-            onChange: (e) => setSearchQuery(e.target.value),
-            className: "w-full pl-12 pr-4 py-3.5 rounded-2xl bg-card border border-border focus:outline-none focus:ring-2 focus:ring-rose-500 text-sm shadow-sm"
-          }
-        )
-      ] })
-    ] }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "max-w-6xl w-full mx-auto px-4 sm:px-6 mb-8", children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex items-center gap-2 overflow-x-auto pb-3 no-scrollbar", children: CATEGORIES.map((cat) => {
-      const isSelected = selectedCategory === cat;
-      const count = cat === "All" ? ALL_BLOG_ARTICLES.length : ALL_BLOG_ARTICLES.filter((a) => a.category === cat).length;
-      if (count === 0 && cat !== "All") return null;
-      return /* @__PURE__ */ jsxRuntimeExports.jsxs(
-        "button",
-        {
-          onClick: () => setSelectedCategory(cat),
-          className: `px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all flex items-center gap-1.5 ${isSelected ? "bg-rose-600 text-white shadow-md shadow-rose-500/20" : "bg-card border border-border text-muted-foreground hover:bg-muted"}`,
-          children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: cat }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: `text-[10px] px-1.5 py-0.2 rounded-full font-mono ${isSelected ? "bg-rose-800 text-white" : "bg-muted text-muted-foreground"}`, children: count })
-          ]
-        },
-        cat
-      );
-    }) }) }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx("main", { className: "max-w-6xl w-full mx-auto px-4 sm:px-6 pb-20 flex-1", children: filteredArticles.length === 0 ? /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "text-center py-20 bg-card rounded-3xl border border-border p-8", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx(BookOpen, { className: "h-12 w-12 text-muted-foreground mx-auto mb-3" }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "text-lg font-bold text-foreground", children: "ఎలాంటి ఆర్టికల్స్ లభించలేదు" }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-muted-foreground mt-1", children: "దయచేసి వేరే కీవర్డ్‌తో వెతకండి." })
-    ] }) : /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "grid md:grid-cols-2 lg:grid-cols-3 gap-6", children: filteredArticles.map((article) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
-      "article",
-      {
-        className: "bg-card rounded-3xl border border-border/80 overflow-hidden shadow-sm hover:shadow-md hover:border-rose-400 transition-all flex flex-col group",
-        children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "p-6 flex-1 flex flex-col", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-between gap-2 mb-3", children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-[11px] font-bold uppercase tracking-wider text-rose-600 bg-rose-50 dark:bg-rose-950/40 px-2.5 py-1 rounded-lg", children: article.category.split(" ")[0] }),
-              /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-1.5 text-xs text-muted-foreground", children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsx(Clock, { className: "h-3.5 w-3.5" }),
-                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: article.readTime })
-              ] })
-            ] }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx(Link, { to: `/blog/${article.slug}`, className: "block group-hover:text-rose-600 transition-colors", children: /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "text-lg font-bold text-foreground group-hover:text-rose-600 leading-snug line-clamp-2", children: article.title }) }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs text-muted-foreground mt-2 line-clamp-3 leading-relaxed flex-1", children: article.excerpt }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex flex-wrap gap-1.5 mt-4 pt-4 border-t border-border", children: article.tags.slice(0, 3).map((tag) => /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "text-[10px] text-muted-foreground bg-muted px-2 py-0.5 rounded font-medium", children: [
-              "#",
-              tag
-            ] }, tag)) })
-          ] }),
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "px-6 py-3.5 bg-muted/40 border-t border-border flex items-center justify-between text-xs", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-muted-foreground font-medium text-[11px]", children: article.date }),
-            /* @__PURE__ */ jsxRuntimeExports.jsxs(
-              Link,
-              {
-                to: `/blog/${article.slug}`,
-                className: "font-bold text-rose-600 hover:text-rose-700 flex items-center gap-1 group-hover:translate-x-1 transition-transform",
-                children: [
-                  /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: "పూర్తిగా చదవండి" }),
-                  /* @__PURE__ */ jsxRuntimeExports.jsx(ChevronRight, { className: "h-3.5 w-3.5" })
-                ]
-              }
-            )
-          ] })
-        ]
-      },
-      article.slug
-    )) }) }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx("footer", { className: "border-t border-border bg-card py-10 px-4 sm:px-6", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-bold text-foreground", children: "జీవన బంధం (Jeevana Bandham)" }),
-        " — జీవితాన్ని కాపాడే కుటుంబ సహాయ వేదిక."
-      ] }),
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-4", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx(Link, { to: "/pre-marriage", className: "hover:underline", children: "ప్రీ-మ్యారేజ్" }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx(Link, { to: "/child-protection", className: "hover:underline", children: "పిల్లల రక్షణ" }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx(Link, { to: "/vasus-story", className: "hover:underline", children: "వాసు కథ" }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx(Link, { to: "/support", className: "hover:underline", children: "సహాయం" })
-      ] })
-    ] }) })
-  ] });
-}
 const cartoonBride = "/assets/cartoon-bride-CuH-DnUZ.jpg";
 const cartoonChild = "/assets/cartoon-child-CxrfwVjf.jpg";
 const cartoonFather = "/assets/cartoon-father-BhxpC7HX.jpg";
@@ -3225,7 +2861,430 @@ const stories = [
     ] })
   }
 ];
-const $$splitComponentImporter = () => import("../_storyId-D09Nla3y.mjs");
+const BASE_URL = "https://www.jeevanabandham.online";
+const Route$6 = createFileRoute("/sitemap.xml")({
+  server: {
+    handlers: {
+      GET: async () => {
+        const today = (/* @__PURE__ */ new Date()).toISOString().split("T")[0];
+        const coreEntries = [
+          { path: "/", priority: "1.0", changefreq: "daily", lastmod: today },
+          { path: "/blog", priority: "0.95", changefreq: "daily", lastmod: today },
+          { path: "/pre-marriage", priority: "0.9", changefreq: "weekly", lastmod: "2026-12-03" },
+          { path: "/child-protection", priority: "0.9", changefreq: "weekly", lastmod: "2026-12-03" },
+          { path: "/support", priority: "0.9", changefreq: "weekly", lastmod: "2026-12-03" },
+          { path: "/vasus-story", priority: "0.85", changefreq: "monthly", lastmod: "2026-12-03" }
+        ];
+        const storyEntries = stories.map((s) => ({
+          path: `/stories/${s.id}`,
+          priority: "0.8",
+          changefreq: "monthly",
+          lastmod: "2026-12-03"
+        }));
+        const blogEntries = ALL_BLOG_ARTICLES.map((article) => ({
+          path: `/blog/${article.slug}`,
+          priority: "0.85",
+          changefreq: "weekly",
+          lastmod: article.updatedDate || today
+        }));
+        const allEntries = [...coreEntries, ...storyEntries, ...blogEntries];
+        const urls = allEntries.map(
+          (e) => `  <url>
+    <loc>${BASE_URL}${e.path}</loc>
+    <lastmod>${e.lastmod}</lastmod>
+    <changefreq>${e.changefreq}</changefreq>
+    <priority>${e.priority}</priority>
+  </url>`
+        );
+        const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.join("\n")}
+</urlset>`;
+        return new Response(xml, {
+          headers: {
+            "Content-Type": "application/xml; charset=utf-8",
+            "Cache-Control": "public, max-age=3600, stale-while-revalidate=86400"
+          }
+        });
+      }
+    }
+  }
+});
+const $$splitComponentImporter$3 = () => import("./pre-marriage-C0_OL3_0.mjs");
+const Route$5 = createFileRoute("/pre-marriage")({
+  head: () => ({
+    meta: [{
+      title: "ప్రీ-మ్యారేజ్ గైడ్ | జీవన బంధం (Pre-Marriage Guide)"
+    }, {
+      name: "description",
+      content: "వివాహానికి ముందు తప్పక తెలుసుకోవాల్సిన 10 విషయాలు, చెక్ లిస్ట్ మరియు Q&A. ఆనందకరమైన వైవాహిక జీవితానికి మార్గదర్శకం."
+    }, {
+      name: "keywords",
+      content: "pre-marriage guide Telugu, marriage counseling Telugu, before marriage checklist, relationship advice Telugu, wedding preparation Telugu"
+    }, {
+      name: "robots",
+      content: "index, follow, max-snippet:-1, max-image-preview:large"
+    }, {
+      property: "og:title",
+      content: "ప్రీ-మ్యారేజ్ గైడ్ | జీవన బంధం"
+    }, {
+      property: "og:url",
+      content: "https://www.jeevanabandham.online/pre-marriage"
+    }, {
+      property: "og:description",
+      content: "వివాహ బంధంలో అడుగుపెట్టే ముందు యువతీయువకులు తెలుసుకోవాల్సిన అత్యంత ముఖ్యమైన విషయాలు."
+    }, {
+      property: "og:image",
+      content: "https://images.unsplash.com/photo-1529634597503-139d3726fed5?w=1200&q=80"
+    }, {
+      name: "twitter:card",
+      content: "summary_large_image"
+    }, {
+      name: "twitter:title",
+      content: "ప్రీ-మ్యారేజ్ గైడ్ | వివాహానికి ముందు"
+    }, {
+      name: "twitter:description",
+      content: "వివాహానికి ముందు మీరు తప్పక అడగాల్సిన ప్రశ్నలు మరియు గైడ్."
+    }],
+    links: [{
+      rel: "canonical",
+      href: "https://www.jeevanabandham.online/pre-marriage"
+    }]
+  }),
+  component: lazyRouteComponent($$splitComponentImporter$3, "component")
+});
+const $$splitComponentImporter$2 = () => import("./child-protection-BuUOn-gj.mjs");
+const Route$4 = createFileRoute("/child-protection")({
+  head: () => ({
+    meta: [{
+      title: "పిల్లల రక్షణ – నిర్ణయ సాధనం (పూర్తి విస్తరణ) | జీవన బంధం"
+    }, {
+      name: "description",
+      content: "తల్లిదండ్రులు తీసుకునే ప్రతి నిర్ణయం పిల్లల జీవితంలో ఒక మలుపు. విడాకులు, కుటుంబ సమస్యల వల్ల పిల్లలు ఎదుర్కొనే మానసిక వేదన మరియు తీసుకోవాల్సిన జాగ్రత్తలు."
+    }, {
+      name: "keywords",
+      content: "child protection Telugu, divorce impact on children Telugu, parenting tips Telugu, child psychology Telugu, saving marriage for kids"
+    }, {
+      name: "robots",
+      content: "index, follow, max-snippet:-1, max-image-preview:large"
+    }, {
+      property: "og:title",
+      content: "పిల్లల రక్షణ – నిర్ణయ సాధనం"
+    }, {
+      property: "og:url",
+      content: "https://www.jeevanabandham.online/child-protection"
+    }, {
+      property: "og:description",
+      content: "ఒక్క నిర్ణయం... ఒక జీవితాన్ని మార్చేస్తుంది. మీ నిర్ణయానికి ముందు పిల్లల మనసును అర్థం చేసుకోండి."
+    }, {
+      property: "og:image",
+      content: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=1200&q=80"
+    }, {
+      name: "twitter:card",
+      content: "summary_large_image"
+    }],
+    links: [{
+      rel: "canonical",
+      href: "https://www.jeevanabandham.online/child-protection"
+    }]
+  }),
+  component: lazyRouteComponent($$splitComponentImporter$2, "component")
+});
+const $$splitComponentImporter$1 = () => import("./index-YENHD5Eg.mjs");
+const Route$3 = createFileRoute("/")({
+  head: () => ({
+    meta: [{
+      title: "జీవన బంధం — జీవితాన్ని కాపాడే కుటుంబ సహాయ వేదిక"
+    }, {
+      name: "description",
+      content: "కుటుంబాలు, మహిళలు, పిల్లలు, ఒంటరితనంతో బాధపడుతున్న వారికి ప్రేమతో, గౌరవంతో దారి చూపే తెలుగు వేదిక. SOS సహాయం, పిల్లల రక్షణ, విడాకుల ముందు కౌన్సెలింగ్."
+    }, {
+      name: "keywords",
+      content: "జీవన బంధం, Jeevana Bandham, family counseling Telugu, suicide prevention, mental health Telugu, online counseling Telugu, divorce counseling"
+    }, {
+      name: "robots",
+      content: "index, follow, max-snippet:-1, max-image-preview:large"
+    }, {
+      property: "og:title",
+      content: "జీవన బంధం — Jeevana Bandham"
+    }, {
+      property: "og:url",
+      content: "https://www.jeevanabandham.online/"
+    }, {
+      property: "og:description",
+      content: "ఒక నిర్ణయం రెండు జీవితాలను విరిచేస్తుంది. ఒక నిమిషం ఆగితే కుటుంబం కాపాడబడుతుంది."
+    }, {
+      property: "og:image",
+      content: "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=1200&q=80"
+    }, {
+      name: "twitter:card",
+      content: "summary_large_image"
+    }, {
+      name: "twitter:title",
+      content: "జీవన బంధం | Jeevana Bandham"
+    }, {
+      name: "twitter:description",
+      content: "మీ జీవితం చాలా విలువైనది. ఎమర్జెన్సీ సహాయం, కౌన్సెలింగ్ కోసం ఇక్కడ క్లిక్ చేయండి."
+    }],
+    links: [{
+      rel: "canonical",
+      href: "https://www.jeevanabandham.online/"
+    }]
+  }),
+  component: lazyRouteComponent($$splitComponentImporter$1, "component")
+});
+function Seo({
+  title,
+  description,
+  keywords,
+  url = "https://www.jeevanabandham.online/",
+  image = "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=1200&q=80",
+  type = "website",
+  publishedTime,
+  modifiedTime,
+  author = "జీవన బంధం సంపాదకీయ బృందం",
+  breadcrumbs,
+  faqs,
+  schemaType = "WebSite"
+}) {
+  const schemas = [];
+  if (breadcrumbs && breadcrumbs.length > 0) {
+    schemas.push({
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: breadcrumbs.map((crumb, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: crumb.name,
+        item: crumb.url
+      }))
+    });
+  }
+  if (faqs && faqs.length > 0) {
+    schemas.push({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: faq.answer
+        }
+      }))
+    });
+  }
+  if (type === "article") {
+    schemas.push({
+      "@context": "https://schema.org",
+      "@type": "Article",
+      mainEntityOfPage: {
+        "@type": "WebPage",
+        "@id": url
+      },
+      headline: title.replace(/ \| జీవన బంధం.*$/, ""),
+      description,
+      image,
+      author: {
+        "@type": "Organization",
+        name: author,
+        url: "https://www.jeevanabandham.online/"
+      },
+      publisher: {
+        "@type": "Organization",
+        name: "జీవన బంధం",
+        logo: {
+          "@type": "ImageObject",
+          url: "https://i.ibb.co/nNy5WSYw/home.png"
+        }
+      },
+      datePublished: publishedTime || "2026-11-15",
+      dateModified: modifiedTime || publishedTime || "2026-11-17",
+      inLanguage: "te"
+    });
+  }
+  return /* @__PURE__ */ jsxRuntimeExports.jsx(jsxRuntimeExports.Fragment, { children: schemas.map((schemaObj, index) => /* @__PURE__ */ jsxRuntimeExports.jsx(
+    "script",
+    {
+      type: "application/ld+json",
+      dangerouslySetInnerHTML: { __html: JSON.stringify(schemaObj) }
+    },
+    index
+  )) });
+}
+const Route$2 = createFileRoute("/blog/")({
+  head: () => ({
+    meta: [
+      { title: "బ్లాగ్ & స్ఫూర్తిదాయక కథలు | జీవన బంధం (Jeevana Bandham Blog)" },
+      {
+        name: "description",
+        content: "వివాహ సమస్యలు, భార్యాభర్తల సంబంధాలు, పిల్లల పెంపకం, ప్రీ-మ్యారేజ్ కౌన్సెలింగ్ మరియు మానసిక ఆరోగ్య పరిరక్షణపై సమగ్ర తెలుగు గైడ్‌లు మరియు ఆర్టికల్స్."
+      },
+      {
+        name: "keywords",
+        content: "జీవన బంధం బ్లాగ్, telugu relationship blog, marriage counselling telugu, pre marriage guide, parenting tips telugu, suicide prevention telugu"
+      },
+      { property: "og:title", content: "బ్లాగ్ & స్ఫూర్తిదాయక కథలు | జీవన బంధం" },
+      { property: "og:description", content: "కుటుంబంలో శాంతి, భార్యాభర్తల అన్యోన్యత మరియు పిల్లల సంరక్షణ కోసం మార్గదర్శక ఆర్టికల్స్." },
+      { property: "og:url", content: "https://www.jeevanabandham.online/blog" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" }
+    ],
+    links: [{ rel: "canonical", href: "https://www.jeevanabandham.online/blog" }]
+  }),
+  component: BlogArchivePage
+});
+const CATEGORIES = [
+  "All",
+  "వివాహ సమస్యలు (Marriage)",
+  "భార్యాభర్తల బంధం (Relationships)",
+  "కుటుంబ సమస్యలు (Family)",
+  "ప్రీ-మ్యారేజ్ గైడ్ (Pre-Marriage)",
+  "పిల్లల సంరక్షణ (Parenting)",
+  "సింగిల్ పేరెంటింగ్ (Single Parents)",
+  "మానసిక ఆరోగ్యం (Mental Health)",
+  "పిల్లల హక్కులు (Child Safety)"
+];
+function BlogArchivePage() {
+  const [selectedCategory, setSelectedCategory] = reactExports.useState("All");
+  const [searchQuery, setSearchQuery] = reactExports.useState("");
+  const filteredArticles = reactExports.useMemo(() => {
+    return ALL_BLOG_ARTICLES.filter((article) => {
+      const matchesCategory = selectedCategory === "All" || article.category === selectedCategory;
+      const q = searchQuery.toLowerCase().trim();
+      const matchesSearch = !q || article.title.toLowerCase().includes(q) || article.titleEn.toLowerCase().includes(q) || article.excerpt.toLowerCase().includes(q) || article.tags.some((t) => t.toLowerCase().includes(q));
+      return matchesCategory && matchesSearch;
+    });
+  }, [selectedCategory, searchQuery]);
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "min-h-screen bg-background text-foreground flex flex-col", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsx(
+      Seo,
+      {
+        title: "బ్లాగ్ & స్ఫూర్తిదాయక కథలు | జీవన బంధం",
+        description: "కుటుంబ సంబంధాలు, వివాహ సలహాలు, పిల్లల సంరక్షణ మరియు మానసిక ఆరోగ్య మార్గదర్శకాలు.",
+        url: "https://www.jeevanabandham.online/blog",
+        breadcrumbs: [
+          { name: "Home", url: "https://www.jeevanabandham.online/" },
+          { name: "Blog", url: "https://www.jeevanabandham.online/blog" }
+        ]
+      }
+    ),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "bg-rose-600 text-white py-2 px-4 text-xs sm:text-sm font-medium text-center", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: "🚨 అత్యవసర సహాయం / తీవ్ర మానసిక ఒత్తిడికి 24/7 ఉచిత హెల్ప్‌లైన్: " }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("a", { href: "tel:14416", className: "underline font-bold ml-1", children: "Tele-MANAS: 14416" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "mx-2", children: "|" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("a", { href: "tel:112", className: "underline font-bold", children: "ఎమర్జెన్సీ: 112" })
+    ] }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx("nav", { className: "sticky top-0 z-50 bg-background/90 backdrop-blur-md border-b border-border", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsxs(Link, { to: "/", className: "flex items-center gap-2 group", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-2xl", children: "🌱" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-col", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-extrabold text-lg text-foreground group-hover:text-rose-600 transition", children: "జీవన బంధం" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-[10px] text-muted-foreground tracking-wider uppercase", children: "Jeevana Bandham" })
+        ] })
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-3", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx(Link, { to: "/pre-marriage", className: "text-xs sm:text-sm font-semibold hover:text-rose-600 transition", children: "ప్రీ-మ్యారేజ్" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(Link, { to: "/child-protection", className: "text-xs sm:text-sm font-semibold hover:text-rose-600 transition", children: "పిల్లల రక్షణ" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(Link, { to: "/support", className: "px-3 py-1.5 rounded-full bg-rose-600 text-white text-xs sm:text-sm font-bold hover:bg-rose-700 transition", children: "SOS సహాయం" })
+      ] })
+    ] }) }),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("header", { className: "max-w-4xl mx-auto px-4 sm:px-6 pt-12 pb-8 text-center", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-100 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 text-xs font-bold uppercase tracking-wider mb-4", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx(BookOpen, { className: "h-3.5 w-3.5" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: "కుటుంబ మార్గదర్శక వేదిక" })
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { className: "text-3xl sm:text-5xl font-extrabold text-foreground tracking-tight leading-tight", children: "జీవన బంధం కథలు & మార్గదర్శక బ్లాగ్" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-base sm:text-lg text-muted-foreground mt-4 max-w-2xl mx-auto leading-relaxed", children: "వివాహంలో శాంతి, భార్యాభర్తల అన్యోన్యత, పిల్లల ఎదుగుదల మరియు కష్ట కాలంలో ఆశను నింపే ఆచరణాత్మక వ్యాసాలు." }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative mt-8 max-w-xl mx-auto", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx(Search, { className: "absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(
+          "input",
+          {
+            type: "text",
+            placeholder: "శీర్షిక లేదా కీవర్డ్ ద్వారా వెతకండి (ఉదా: పెళ్లి, గొడవలు, పిల్లలు, కౌన్సెలింగ్)...",
+            value: searchQuery,
+            onChange: (e) => setSearchQuery(e.target.value),
+            className: "w-full pl-12 pr-4 py-3.5 rounded-2xl bg-card border border-border focus:outline-none focus:ring-2 focus:ring-rose-500 text-sm shadow-sm"
+          }
+        )
+      ] })
+    ] }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "max-w-6xl w-full mx-auto px-4 sm:px-6 mb-8", children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex items-center gap-2 overflow-x-auto pb-3 no-scrollbar", children: CATEGORIES.map((cat) => {
+      const isSelected = selectedCategory === cat;
+      const count = cat === "All" ? ALL_BLOG_ARTICLES.length : ALL_BLOG_ARTICLES.filter((a) => a.category === cat).length;
+      if (count === 0 && cat !== "All") return null;
+      return /* @__PURE__ */ jsxRuntimeExports.jsxs(
+        "button",
+        {
+          onClick: () => setSelectedCategory(cat),
+          className: `px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all flex items-center gap-1.5 ${isSelected ? "bg-rose-600 text-white shadow-md shadow-rose-500/20" : "bg-card border border-border text-muted-foreground hover:bg-muted"}`,
+          children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: cat }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: `text-[10px] px-1.5 py-0.2 rounded-full font-mono ${isSelected ? "bg-rose-800 text-white" : "bg-muted text-muted-foreground"}`, children: count })
+          ]
+        },
+        cat
+      );
+    }) }) }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx("main", { className: "max-w-6xl w-full mx-auto px-4 sm:px-6 pb-20 flex-1", children: filteredArticles.length === 0 ? /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "text-center py-20 bg-card rounded-3xl border border-border p-8", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx(BookOpen, { className: "h-12 w-12 text-muted-foreground mx-auto mb-3" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "text-lg font-bold text-foreground", children: "ఎలాంటి ఆర్టికల్స్ లభించలేదు" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-muted-foreground mt-1", children: "దయచేసి వేరే కీవర్డ్‌తో వెతకండి." })
+    ] }) : /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "grid md:grid-cols-2 lg:grid-cols-3 gap-6", children: filteredArticles.map((article) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
+      "article",
+      {
+        className: "bg-card rounded-3xl border border-border/80 overflow-hidden shadow-sm hover:shadow-md hover:border-rose-400 transition-all flex flex-col group",
+        children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "p-6 flex-1 flex flex-col", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-between gap-2 mb-3", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-[11px] font-bold uppercase tracking-wider text-rose-600 bg-rose-50 dark:bg-rose-950/40 px-2.5 py-1 rounded-lg", children: article.category.split(" ")[0] }),
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-1.5 text-xs text-muted-foreground", children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx(Clock, { className: "h-3.5 w-3.5" }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: article.readTime })
+              ] })
+            ] }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx(Link, { to: `/blog/${article.slug}`, className: "block group-hover:text-rose-600 transition-colors", children: /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "text-lg font-bold text-foreground group-hover:text-rose-600 leading-snug line-clamp-2", children: article.title }) }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs text-muted-foreground mt-2 line-clamp-3 leading-relaxed flex-1", children: article.excerpt }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex flex-wrap gap-1.5 mt-4 pt-4 border-t border-border", children: article.tags.slice(0, 3).map((tag) => /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "text-[10px] text-muted-foreground bg-muted px-2 py-0.5 rounded font-medium", children: [
+              "#",
+              tag
+            ] }, tag)) })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "px-6 py-3.5 bg-muted/40 border-t border-border flex items-center justify-between text-xs", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-muted-foreground font-medium text-[11px]", children: article.date }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs(
+              Link,
+              {
+                to: `/blog/${article.slug}`,
+                className: "font-bold text-rose-600 hover:text-rose-700 flex items-center gap-1 group-hover:translate-x-1 transition-transform",
+                children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: "పూర్తిగా చదవండి" }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsx(ChevronRight, { className: "h-3.5 w-3.5" })
+                ]
+              }
+            )
+          ] })
+        ]
+      },
+      article.slug
+    )) }) }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx("footer", { className: "border-t border-border bg-card py-10 px-4 sm:px-6", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-bold text-foreground", children: "జీవన బంధం (Jeevana Bandham)" }),
+        " — జీవితాన్ని కాపాడే కుటుంబ సహాయ వేదిక."
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-4", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx(Link, { to: "/pre-marriage", className: "hover:underline", children: "ప్రీ-మ్యారేజ్" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(Link, { to: "/child-protection", className: "hover:underline", children: "పిల్లల రక్షణ" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(Link, { to: "/vasus-story", className: "hover:underline", children: "వాసు కథ" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(Link, { to: "/support", className: "hover:underline", children: "సహాయం" })
+      ] })
+    ] }) })
+  ] });
+}
+const $$splitComponentImporter = () => import("../_storyId-CRgyhlT7.mjs");
+const $$splitNotFoundComponentImporter$1 = () => import("../_storyId-B7agUQ8Y.mjs");
 const Route$1 = createFileRoute("/stories/$storyId")({
   loader: ({
     params
@@ -3235,19 +3294,54 @@ const Route$1 = createFileRoute("/stories/$storyId")({
       throw notFound();
     }
     return {
-      story
+      storyId: params.storyId
     };
   },
   head: ({
-    loaderData
-  }) => ({
-    meta: [{
-      title: `${loaderData.story.title} | జీవన బంధం`
-    }, {
-      name: "description",
-      content: loaderData.story.quote
-    }]
-  }),
+    params
+  }) => {
+    const story = stories.find((s) => s.id === params.storyId);
+    if (!story) {
+      return {
+        meta: [{
+          title: "కథ లభించలేదు | జీవన బంధం"
+        }, {
+          name: "robots",
+          content: "noindex, follow"
+        }]
+      };
+    }
+    const url = `https://www.jeevanabandham.online/stories/${story.id}`;
+    const title = `${story.title} | జీవన బంధం`;
+    return {
+      meta: [{
+        title
+      }, {
+        name: "description",
+        content: story.quote
+      }, {
+        name: "robots",
+        content: "index, follow, max-snippet:-1, max-image-preview:large"
+      }, {
+        property: "og:title",
+        content: title
+      }, {
+        property: "og:description",
+        content: story.quote
+      }, {
+        property: "og:url",
+        content: url
+      }, {
+        property: "og:type",
+        content: "article"
+      }],
+      links: [{
+        rel: "canonical",
+        href: url
+      }]
+    };
+  },
+  notFoundComponent: lazyRouteComponent($$splitNotFoundComponentImporter$1, "notFoundComponent"),
   component: lazyRouteComponent($$splitComponentImporter, "component")
 });
 const $$splitNotFoundComponentImporter = () => import("../_slug-DhW1bIn4.mjs");
@@ -3260,13 +3354,13 @@ const Route = createFileRoute("/blog/$slug")({
       throw notFound();
     }
     return {
-      article
+      slug: params.slug
     };
   },
   head: ({
-    loaderData
+    params
   }) => {
-    const article = loaderData?.article;
+    const article = getBlogArticleBySlug(params.slug);
     if (!article) {
       return {
         meta: [{
@@ -3337,8 +3431,9 @@ const Route = createFileRoute("/blog/$slug")({
 });
 function BlogPostPage() {
   const {
-    article
+    slug
   } = Route.useLoaderData();
+  const article = getBlogArticleBySlug(slug);
   const [copiedLink, setCopiedLink] = reactExports.useState(false);
   const [scrollProgress, setScrollProgress] = reactExports.useState(0);
   reactExports.useEffect(() => {

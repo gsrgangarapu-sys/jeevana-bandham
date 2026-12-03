@@ -9,19 +9,48 @@ export const Route = createFileRoute('/stories/$storyId')({
     if (!story) {
       throw notFound()
     }
-    return { story }
+    return { storyId: params.storyId }
   },
-  head: ({ loaderData }) => ({
-    meta: [
-      { title: `${loaderData.story.title} | జీవన బంధం` },
-      { name: 'description', content: loaderData.story.quote },
-    ],
-  }),
+  head: ({ params }) => {
+    const story = stories.find((s) => s.id === params.storyId)
+    if (!story) {
+      return {
+        meta: [
+          { title: 'కథ లభించలేదు | జీవన బంధం' },
+          { name: 'robots', content: 'noindex, follow' },
+        ],
+      }
+    }
+    const url = `https://www.jeevanabandham.online/stories/${story.id}`
+    const title = `${story.title} | జీవన బంధం`
+    return {
+      meta: [
+        { title },
+        { name: 'description', content: story.quote },
+        { name: 'robots', content: 'index, follow, max-snippet:-1, max-image-preview:large' },
+        { property: 'og:title', content: title },
+        { property: 'og:description', content: story.quote },
+        { property: 'og:url', content: url },
+        { property: 'og:type', content: 'article' },
+      ],
+      links: [{ rel: 'canonical', href: url }],
+    }
+  },
+  notFoundComponent: () => (
+    <div className="min-h-screen bg-background text-foreground flex flex-col items-center justify-center p-6 text-center">
+      <h1 className="text-3xl font-bold mb-3">404 - కథ లభించలేదు</h1>
+      <p className="text-muted-foreground mb-6">మీరు వెతుకుతున్న కథ అందుబాటులో లేదు.</p>
+      <Link to="/" className="px-6 py-3 rounded-full bg-brand-primary text-primary-foreground font-bold">
+        హోమ్‌పేజీకి వెళ్ళండి
+      </Link>
+    </div>
+  ),
   component: StoryComponent,
 })
 
 function StoryComponent() {
-  const { story } = Route.useLoaderData()
+  const { storyId } = Route.useLoaderData()
+  const story = stories.find((s) => s.id === storyId)!
 
   return (
     <div className="min-h-screen bg-background text-foreground">
